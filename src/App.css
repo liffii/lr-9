@@ -1,0 +1,40 @@
+.app {
+  width: min(100% - 2rem, 42rem);
+  margin: clamp(1rem, 6vw, 4rem) auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+}
+
+h1 { margin: 0 0 1.25rem; font-size: clamp(1.7rem, 5vw, 2.2rem); }
+.row, .filters, .summary { display: flex; align-items: center; gap: .5rem; }
+.row input { flex: 1; min-width: 0; }
+.primary, button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: white; }
+.controls { margin-top: 1rem; }
+.filters, .summary { flex-wrap: wrap; }
+.summary { justify-content: space-between; margin-top: .75rem; color: var(--text-muted); font-size: .9rem; }
+.todo-list { padding: 0; margin: .75rem 0 0; list-style: none; }
+.todo-item { display: flex; align-items: start; gap: .65rem; padding: .75rem 0; border-top: 1px solid var(--border); }
+.todo-item input[type="checkbox"] { margin-top: .65rem; accent-color: var(--accent); }
+.todo-text { flex: 1; min-width: 0; overflow-wrap: anywhere; padding-top: .35rem; }
+.completed .todo-text { color: var(--text-muted); text-decoration: line-through; }
+.edit-form { flex: 1; min-width: 0; }
+.empty { margin: 1.25rem 0 0; color: var(--text-muted); }
+@media (max-width: 560px) {
+  .edit-form .row { flex-wrap: wrap; }
+  .edit-form input { flex-basis: 100%; }
+}
+
+.row input.is-invalid { border-color: var(--danger); background: var(--danger-soft); }
+.form-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; min-height: 1.5rem; margin-top: .25rem; font-size: .85rem; color: var(--text-muted); }
+.form-meta span { margin-left: auto; }
+.error { color: var(--danger); }
+.form-meta p, .edit-form p { margin: 0; }
+.near-limit { color: #8a460c; }
+.search { margin-top: 1rem; }
+.search-status { margin-top: .25rem; font-size: .9rem; color: var(--accent); }
+.search-status:empty { margin: 0; }
+.history { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.history button { max-width: 100%; padding: .2rem .55rem; font-size: .85rem; overflow-wrap: anywhere; }
+mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
